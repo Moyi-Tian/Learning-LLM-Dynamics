@@ -203,34 +203,35 @@ Code_Spread_on_Net/ODE_model_InitialGrowth.ipynb
 
 ACLED Raw Data
 
- 	↓
+​		↓
 
 Process_ACLED_All_Events_with_Types
 
- 	↓
+​		↓
 
 Process_Get_ACLED_Embeddings
 
-​	↓
+​		↓
 
- Get_ACLED_Events_1PC2Clusters
+Get_ACLED_Events_1PC2Clusters
 
-​	 ↓
+​		 ↓
 
 GenerateData_RepeatSingleEvent_AllTraits_DecisionOnly
 
-​	↓
+​		↓
 
 GroupProfiles_by_DecisionBehaviors
 
-​	↓
- GenerateData_kReg_RandomBig5
+​		↓
 
-​	 ↓
+GenerateData_kReg_RandomBig5
 
- ProcessData_byBig5PortraitGroups
+​		 ↓
 
-​	↓
+ProcessData_byBig5PortraitGroups
+
+​		↓
 
 Logistic Model Inference (32+1, 5+2, 2+1) / ODE Inference
 
