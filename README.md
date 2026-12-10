@@ -75,7 +75,7 @@ Each folder has a short README. A quick start: `notebooks/3_Analyze_Results/Gene
 
 ## Figures and tables of the paper
 
-Sections (§) refer to `notebooks/3_Analyze_Results/Generate_Paper_Figures.ipynb`; generated files are in `figures/Paper/` (figures) and `data/processed/tables/` (numbers).
+“Section” in the table refers to the numbered sections of `notebooks/3_Analyze_Results/Generate_Paper_Figures.ipynb`, which makes most figures and tables of the revised paper; its sections 0–2 load the data and must always run first. Generated files are in `figures/Paper/` (figures) and `data/processed/tables/` (numbers).
 
 | Paper | Content | Notebook | File |
 |---|---|---|---|
@@ -83,35 +83,35 @@ Sections (§) refer to `notebooks/3_Analyze_Results/Generate_Paper_Figures.ipynb
 | Figure 2 | Events along the first principal component | `1_Prepare_Events/Get_ACLED_Events_1PC2Clusters` | `event_distribution_PC1.pdf` |
 | Figure 3 | Prompts | schematic | |
 | Figure 4 | Example decisions and reasons | `2_Run_LLM_Agents/Run_gpt35turbo1106_DecisionExamples` | printed in the notebook |
-| Figure 5 | Mean engagement of six LLMs | §3 | `MeanEngagement_AllEvents_AllModels.pdf` |
+| Figure 5 | Mean engagement of six LLMs | Section 3: Network runs | `MeanEngagement_AllEvents_AllModels.pdf` |
 | Figure 6 | Isolated sharing decisions | schematic | |
 | Figure 7 | Initial growth of the ODE model | `3_Analyze_Results/Examine_ODE_InitialGrowth` | `E_initial_growth_overlay.pdf` |
-| Figure 8 | Effects of traits and severity | §4 | `TraitEffects_IsolatedRates_AllModels.pdf` |
-| Figure 9 | Choosing the number of trait groups | §6 | `TraitGroups_EventCV_vs_k_AllModels.pdf` |
-| Figure 10 | Trait groups of each LLM | §12 | `TraitGroups_GroupMap_AllModels.pdf` |
-| Figure 11 | Model comparison on held-out events | §11 | `FairComparison_Curves3_eventCV.pdf` |
-| Table 1 | Normalized RMSE on held-out events | §11 | `FairComparison_Logistic_vs_TraitGroups.csv` |
-| Figure S1 | All network runs | §3 | `SimulationTrajectories_AllModels.pdf` |
-| Figure S2 | Final engagement of every run | §3 | `FinalEngagement_AllModels.pdf` |
-| Figure S3 | Mean engagement, peaceful and severe events | §3 | `MeanEngagement_PeacefulEvents_AllModels.pdf`, `MeanEngagement_SevereEvents_AllModels.pdf` |
-| Figure S4 | Event-level bootstrap intervals | §3 | `MeanEngagement_EventBootstrap_AllModels.pdf` |
-| Figure S5 | Isolated sharing rates | §5 | `IsolatedSharingRates_Violins_AllModels.pdf` |
-| Figure S6 | Model size and model generation | §10 | `SizeVsGeneration_ProfileRates.pdf` |
-| Figure S7 | Temperature and prompt ablations | §7 | `Ablation_VarianceDecomposition_AllModels.pdf` |
-| Figure S8 | Simulated logistic model vs network runs | §4 | `LogisticModel_Simulated_vs_Data_AllModels.pdf` |
-| Figure S9 | Profile probabilities of the logistic model | §4 | `LogisticModel_ProfileProbabilities_AllModels.pdf` |
-| Figure S10 | Profile-specific severity effects | §9 | `Logistic_SeverityEffectPerProfile_AllModels.pdf` |
-| Figure S11 | Edge-based model vs network runs | §5 | `EdgeModel_vs_Data_AllModels.pdf` |
-| Figure S12 | One-group and multi-group mean-field models | §6 | `MeanField_SI_vs_TraitGroupODE_AllModels.pdf` |
-| Figure S13 | Trait groups of the 32 profiles | §6 | `TraitGroups_Profiles_AllModels.pdf` |
-| Figure S14 | Profiles on two principal components | §12 | `TraitProfiles_PCA_Map_AllModels.pdf` |
-| Figure S15 | Directed networks, other degrees, larger network | §8 | `Structure_Directed_Degree_Size_0125.pdf` |
-| Table S1 | Trait-effect regression | §4 | `TraitEffects_IsolatedRates.csv` |
-| Tables S2, S4 | RMSE of the logistic and edge-based models | §4 | `RMSE_LogisticVsEdgeModel.csv` |
-| Table S3 | One vs profile-specific severity effects | §9 | `Logistic_SeverityInteraction.csv` |
-| Table S5 | Fitted rates of the trait groups | §6 | `MeanField_GroupRates.csv` |
-| Table S6 | Number of groups needed by the dynamics | §6 | `MeanField_PostHocSweep.csv` |
-| Table S7 | Model comparison in three designs | §11 | `FairComparison_Logistic_vs_TraitGroups.csv` |
+| Figure 8 | Effects of traits and severity | Section 4: Logistic model | `TraitEffects_IsolatedRates_AllModels.pdf` |
+| Figure 9 | Choosing the number of trait groups | Section 6: Trait groups and mean-field model | `TraitGroups_EventCV_vs_k_AllModels.pdf` |
+| Figure 10 | Trait groups of each LLM | Section 12: Trait groups across LLMs | `TraitGroups_GroupMap_AllModels.pdf` |
+| Figure 11 | Model comparison on held-out events | Section 11: Model comparison | `FairComparison_Curves3_eventCV.pdf` |
+| Table 1 | Normalized RMSE on held-out events | Section 11: Model comparison | `FairComparison_Logistic_vs_TraitGroups.csv` |
+| Figure S1 | All network runs | Section 3: Network runs | `SimulationTrajectories_AllModels.pdf` |
+| Figure S2 | Final engagement of every run | Section 3: Network runs | `FinalEngagement_AllModels.pdf` |
+| Figure S3 | Mean engagement, peaceful and severe events | Section 3: Network runs | `MeanEngagement_PeacefulEvents_AllModels.pdf`, `MeanEngagement_SevereEvents_AllModels.pdf` |
+| Figure S4 | Event-level bootstrap intervals | Section 3: Network runs | `MeanEngagement_EventBootstrap_AllModels.pdf` |
+| Figure S5 | Isolated sharing rates | Section 5: Edge-based model | `IsolatedSharingRates_Violins_AllModels.pdf` |
+| Figure S6 | Model size and model generation | Section 10: Size and generation | `SizeVsGeneration_ProfileRates.pdf` |
+| Figure S7 | Temperature and prompt ablations | Section 7: Ablations | `Ablation_VarianceDecomposition_AllModels.pdf` |
+| Figure S8 | Simulated logistic model vs network runs | Section 4: Logistic model | `LogisticModel_Simulated_vs_Data_AllModels.pdf` |
+| Figure S9 | Profile probabilities of the logistic model | Section 4: Logistic model | `LogisticModel_ProfileProbabilities_AllModels.pdf` |
+| Figure S10 | Profile-specific severity effects | Section 9: Severity effects | `Logistic_SeverityEffectPerProfile_AllModels.pdf` |
+| Figure S11 | Edge-based model vs network runs | Section 5: Edge-based model | `EdgeModel_vs_Data_AllModels.pdf` |
+| Figure S12 | One-group and multi-group mean-field models | Section 6: Trait groups and mean-field model | `MeanField_SI_vs_TraitGroupODE_AllModels.pdf` |
+| Figure S13 | Trait groups of the 32 profiles | Section 6: Trait groups and mean-field model | `TraitGroups_Profiles_AllModels.pdf` |
+| Figure S14 | Profiles on two principal components | Section 12: Trait groups across LLMs | `TraitProfiles_PCA_Map_AllModels.pdf` |
+| Figure S15 | Directed networks, other degrees, larger network | Section 8: Network structure | `Structure_Directed_Degree_Size_0125.pdf` |
+| Table S1 | Trait-effect regression | Section 4: Logistic model | `TraitEffects_IsolatedRates.csv` |
+| Tables S2, S4 | RMSE of the logistic and edge-based models | Section 4: Logistic model | `RMSE_LogisticVsEdgeModel.csv` |
+| Table S3 | One vs profile-specific severity effects | Section 9: Severity effects | `Logistic_SeverityInteraction.csv` |
+| Table S5 | Fitted rates of the trait groups | Section 6: Trait groups and mean-field model | `MeanField_GroupRates.csv` |
+| Table S6 | Number of groups needed by the dynamics | Section 6: Trait groups and mean-field model | `MeanField_PostHocSweep.csv` |
+| Table S7 | Model comparison in three designs | Section 11: Model comparison | `FairComparison_Logistic_vs_TraitGroups.csv` |
 
 `figures/MANIFEST.csv` gives a one-line description of every figure made by `Generate_Paper_Figures`.
 
