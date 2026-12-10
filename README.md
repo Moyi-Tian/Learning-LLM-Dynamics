@@ -8,7 +8,7 @@ We simulate how news about real-world events spreads on networks of LLM agents w
 
 ## Versions
 
-- **Original submission:** the code and data of the first version (gpt-3.5-turbo-1106 only) are kept unchanged under the Git tag [`v1-original-submission`](../../tree/v1-original-submission).
+- **Original submission:** the code and data of the first version (gpt-3.5-turbo-1106 only) are kept unchanged on the branch [`original-ver`](../../tree/original-ver) and under the Git tag [`v1-original-submission`](../../tree/v1-original-submission).
 - **Revision (this version):** adds five LLMs, new experiments and new analyses. The original gpt-3.5-turbo-1106 runs are still used, and the tables below mark each notebook and dataset as *original* or *revision*.
 
 
