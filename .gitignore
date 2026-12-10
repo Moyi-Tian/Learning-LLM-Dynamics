@@ -205,3 +205,23 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+
+# ACLED data: not redistributable under the ACLED data-use agreement
+Philippines_Raw_Data/
+Philippines_Cleaned_Data/
+
+# ACLED data: not redistributable under the ACLED data-use agreement (only the README is kept)
+data/ACLED/*
+!data/ACLED/README.md
+# new runs of the run notebooks (the published runs are in data/runs/)
+data/runs_rerun/
+# system and editor files
+.DS_Store
+.vscode/
+# ACLED files anywhere else in the repository (safety net)
+**/ACLED_*Philippines*
+**/cleaned_ALL_ACLED*
+**/*.xlsx
+# API keys and secrets
+.env
+*.key

@@ -1,0 +1,16 @@
+model,events,cells,yes_with_reason,yes_decision_only,difference,corr_over_cells
+gpt-3.5-turbo-0125,all,320,0.361,0.801,-0.44,0.455
+gpt-3.5-turbo-0125,peaceful,160,0.328,0.828,-0.5,0.431
+gpt-3.5-turbo-0125,severe,160,0.394,0.775,-0.381,0.494
+gpt-4o-mini-2024-07-18,all,320,0.353,0.368,-0.015,0.862
+gpt-4o-mini-2024-07-18,peaceful,160,0.447,0.419,0.028,0.892
+gpt-4o-mini-2024-07-18,severe,160,0.259,0.318,-0.058,0.823
+gpt-5.6-terra,all,320,0.57,0.551,0.019,0.78
+gpt-5.6-terra,peaceful,160,0.609,0.599,0.01,0.791
+gpt-5.6-terra,severe,160,0.531,0.503,0.028,0.767
+gpt-5.6-luna,all,320,0.225,0.223,0.002,0.801
+gpt-5.6-luna,peaceful,160,0.378,0.349,0.029,0.831
+gpt-5.6-luna,severe,160,0.072,0.097,-0.025,0.529
+gpt-6-luna,all,320,0.3,0.348,-0.048,0.771
+gpt-6-luna,peaceful,160,0.472,0.484,-0.012,0.777
+gpt-6-luna,severe,160,0.128,0.212,-0.083,0.626

@@ -1,0 +1,7 @@
+model,offline_events,offline_cells,network_runs,network_events,network_source,temperature_sweep,served_model_reported
+gpt-3.5-turbo-1106,50,1600,50,10,data/runs/gpt-3.5-turbo-1106/network_runs,,not recorded
+gpt-3.5-turbo-0125,50,1600,50,10,data/runs/gpt-3.5-turbo-0125/network_runs,"[0.7, 1.3]",gpt-3.5-turbo-0125
+gpt-4o-mini,50,1600,50,10,data/runs/gpt-4o-mini/network_runs,"[0.7, 1.0, 1.3]",gpt-4o-mini-2024-07-18
+gpt-5.6-luna,50,1600,50,10,data/runs/gpt-5.6-luna/network_runs,"[0.7, 1.0, 1.3]",gpt-5.6-luna
+gpt-5.6-terra,50,1600,50,10,data/runs/gpt-5.6-terra/network_runs,"[0.7, 1.0, 1.3]",gpt-5.6-terra
+gpt-6-luna,50,1600,50,10,data/runs/gpt-6-luna/network_runs,"[0.7, 1.0, 1.3]",gpt-6-luna

@@ -1,0 +1,2 @@
+mean_T50_neutral,mean_T50_paper,mean_T50_diff,wilcoxon_p_T50,mean_final_neutral,mean_final_paper,mean_RMSE_neutral_vs_paper,mean_RMSE_between_paper_reruns_same_setup,mean_RMSE_between_paper_runs_same_event
+3.9101736329041024,3.3991168226802793,0.511056810223823,0.037109375,0.94140625,0.984375,0.0732782151065485,,0.04128530214039156

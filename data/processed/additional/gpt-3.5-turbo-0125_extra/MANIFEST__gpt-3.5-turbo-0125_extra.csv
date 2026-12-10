@@ -1,0 +1,41 @@
+file,description
+tables/Table_DataInventory__gpt-3.5-turbo-0125_extra.csv,What data each analysis uses (records and number of events)
+tables/Table_Events_PC1_Positions__gpt-3.5-turbo-0125_extra.csv,"PC1 (and PC2) of every event used, with its percentile along PC1 within its cluster"
+tables/Table_Events_PC1_Coverage__gpt-3.5-turbo-0125_extra.csv,"Coverage of each cluster along PC1 by the original, new, and combined network events: range, percentile range, largest uncovered gap (in within-cluster percentiles), Mann-Whitney test new vs original"
+figures_new/Events_PC1_Landscape_Original_New__gpt-3.5-turbo-0125_extra.pdf,"All ACLED events along PC1 by cluster (top), and the positions of the original network events, the new network events and the other offline events (bottom)"
+figures_new/Events_PC1_PC2_Landscape_Original_New__gpt-3.5-turbo-0125_extra.pdf,"All ACLED events in the plane of the first two principal components of the text embeddings, with the original, new and other offline events marked"
+figures_new/Events_PC1_vs_T50_and_OfflineRate__gpt-3.5-turbo-0125_extra.pdf,Network events: position along PC1 vs time to 50% engagement (left) and vs offline sharing rate (right)
+tables/Table_PC1_vs_OfflineRate_50Events__gpt-3.5-turbo-0125_extra.csv,"Spearman correlation between PC1 and the offline sharing rate over the 50 offline events, overall and within severity"
+tables/Table_NewEvents_Prediction_perEvent__gpt-3.5-turbo-0125_extra.csv,"New events: RMSE, T50 and final engagement of each out-of-sample prediction, per event"
+tables/Table_NewEvents_Prediction_Summary__gpt-3.5-turbo-0125_extra.csv,"New events: RMSE between mean observed and mean predicted curves (all / peaceful / severe), median per-event RMSE and mean |T50 error|, for each prediction"
+figures_new/NewEvents_Trajectories_and_OutOfSamplePredictions__gpt-3.5-turbo-0125_extra.pdf,"New events: every run (thin), the event mean (thick), and out-of-sample predictions built without any network data on the event"
+figures_new/NewEvents_MeanCurves_vs_Predictions__gpt-3.5-turbo-0125_extra.pdf,"New events, mean observed engagement vs predictions that use no network data on these events"
+tables/Table_AllEvents_SpreadSpeed_vs_OfflineRate__gpt-3.5-turbo-0125_extra.csv,"Original + new events: offline mean sharing rate, observed and predicted T50 and engagement at step 3"
+figures_new/AllEvents_T50_vs_OfflineRate_and_EdgePrediction__gpt-3.5-turbo-0125_extra.pdf,Across original and new events: time to 50% engagement vs offline sharing rate (left) and vs the edge-based prediction from offline rates (right)
+tables/Table_SeverityEffect_OriginalVsNewEvents__gpt-3.5-turbo-0125_extra.csv,"Severity effect (event as unit): in-network sharing rate and T50, original vs new events"
+tables/Table2_ODE_Rates_OriginalVsNewEvents__gpt-3.5-turbo-0125_extra.csv,"Table 2 extended: two-rate ODE rates and initial growth eigenvalue fitted on the original vs the new events, with the measured in-network sharing probability of each group"
+data/NewEvents_Predictions__gpt-3.5-turbo-0125_extra.pkl,Observed and predicted curves for each new event
+tables/Table_NeutralNet_vs_PaperPrompt_perSetup__gpt-3.5-turbo-0125_extra.csv,"Same setups, neutral vs paper wording (0125) and 1106: final engagement, T50, in-network sharing rate, RMSE between curves; noise levels: RMSE between paper-prompt reruns of the same setup, and between paper-prompt runs of the same event on different setups"
+tables/Table_NeutralNet_Summary__gpt-3.5-turbo-0125_extra.csv,"Neutral vs paper wording in the network: mean T50 and final engagement, paired Wilcoxon test on T50, RMSE between wordings vs between reruns"
+figures_new/NeutralNet_Curves_perSetup__gpt-3.5-turbo-0125_extra.pdf,"Same network setup with the paper wording (0125, mean of reruns), the neutral wording (0125), and the paper wording (1106)"
+tables/Table_NeutralNet_Logistic_WordingEffect__gpt-3.5-turbo-0125_extra.csv,"Logistic model (1) + wording indicator on in-network responses of the same setups: wording coefficient, odds ratio, test of a wording x trait-group interaction, and group sharing rates"
+figures_new/NeutralNet_MeanCurves_and_EdgeModel__gpt-3.5-turbo-0125_extra.pdf,"Neutral wording: mean observed engagement vs paper wording, and the edge-based model built from neutral-wording probabilities"
+tables/Table_NeutralNet_EdgeModel_RMSE__gpt-3.5-turbo-0125_extra.csv,Neutral wording: RMSE of the edge-based model with neutral in-network / offline probabilities
+figures_new/SelfReport_Distribution__gpt-3.5-turbo-0125_extra.pdf,Distribution of the self-reported sharing likelihoods (shows heaping on round numbers)
+tables/Table_SelfReport_MostCommonValues__gpt-3.5-turbo-0125_extra.csv,Most common self-reported values and their share
+tables/Table_SelfReport_vs_Behaviour_Cells__gpt-3.5-turbo-0125_extra.csv,"Per event x profile: mean self-reported probability, sampled offline rate and in-network rate"
+tables/Table_SelfReport_Agreement__gpt-3.5-turbo-0125_extra.csv,"Agreement between self-reported probabilities and sampled behaviour: correlations (cells, profile means, event means), mean bias and MAE"
+figures_new/SelfReport_vs_SampledRate__gpt-3.5-turbo-0125_extra.pdf,Self-reported probability vs the sampled offline sharing rate per event x profile (left) and the calibration curve (right)
+figures_new/SelfReport_vs_SampledRate_byProfile__gpt-3.5-turbo-0125_extra.pdf,"Per trait profile (mean over the 10 network events): sampled sharing rate vs self-reported probability, sorted by the sampled rate"
+tables/Table_SelfReport_Grouping__gpt-3.5-turbo-0125_extra.csv,Trait groups from sampled behaviour vs from self-reports (two-way split of profile means (Tukey gave 1 groups)); agreement 0.81
+figures_new/SelfReport_EdgeModel_vs_Observed__gpt-3.5-turbo-0125_extra.pdf,"Edge-based model driven by self-reported probabilities vs by sampled (offline, in-network) rates, against observed cascades on the original events"
+tables/Table_SelfReport_EdgeModel_RMSE__gpt-3.5-turbo-0125_extra.csv,"RMSE of the edge-based model with self-reported vs sampled probabilities (original events, paper setups)"
+tables/Table_NewNetworks_vs_PaperSetups__gpt-3.5-turbo-0125_extra.csv,"Per event: paper setups vs new random networks: final engagement, mean and SD of T50, RMSE between mean curves, Mann-Whitney test on T50"
+figures_new/NewNetworks_vs_PaperSetups_byEvent__gpt-3.5-turbo-0125_extra.pdf,Each original event on the paper setups vs on new random networks (mean and 1 SD over runs)
+tables/Table2_ODE_Rates_withBootstrapCI__gpt-3.5-turbo-0125_extra.csv,"Table 2 with event-bootstrap 95% confidence intervals (100 resamples; events resampled within severity, runs of an event kept together), for different pools of runs"
+figures_new/MeanEngagement_BootstrapBands_PaperSetups_NewNetworks_1106__gpt-3.5-turbo-0125_extra.pdf,"Mean engagement with 95% event-bootstrap bands: paper setups, new random networks (0125), and 1106"
+tables/Table_LogProb40_PYes_vs_Sampled__gpt-3.5-turbo-0125_extra.csv,P(yes) from log-probabilities vs sampled rate per event x profile (40 events)
+figures_new/LogProb40_PYes_vs_SampledRate__gpt-3.5-turbo-0125_extra.pdf,Exact P(yes) vs sampled sharing rate on the 40 events outside the network experiment: cells (left) and profile means (right)
+tables/Table_LogProb40_Summary__gpt-3.5-turbo-0125_extra.csv,"P(yes) on 40 events: agreement with sampled rates, trait-group agreement, group means, and the severity effect with events as units"
+tables/Table_LogProb40_Grouping__gpt-3.5-turbo-0125_extra.csv,Trait groups from sampled rates vs from P(yes) on 40 events
+tables/KEY_NUMBERS__gpt-3.5-turbo-0125_extra.csv,"Headline numbers from every section, for the response letter"

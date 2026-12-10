@@ -1,0 +1,11 @@
+\begin{tabular}{lrrrrr}
+\toprule
+model & RMSE_all & RMSE_peaceful & RMSE_severe & median_RMSE_per_event & mean_abs_T50_error \\
+\midrule
+Edge-based, offline rates & 0.0140 & 0.0095 & 0.0240 & 0.0270 & 0.1954 \\
+Edge-based, logistic model (1) & 0.0286 & 0.0315 & 0.0718 & 0.0402 & 0.4400 \\
+ODE, rates from original events & 0.0280 & 0.0243 & 0.0685 & 0.0355 & 0.3971 \\
+Original-events mean (same severity) & 0.0313 & 0.0120 & 0.0731 & 0.0342 & 0.4387 \\
+Edge-based, in-network rates (in-sample) & 0.0062 & 0.0063 & 0.0124 & 0.0186 & 0.2030 \\
+\bottomrule
+\end{tabular}

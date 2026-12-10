@@ -1,0 +1,94 @@
+{
+ "PC1 coverage, peaceful cluster (original + new): percentile range and largest gap": {
+  "value": "0.11-0.97, largest gap 0.20",
+  "note": ""
+ },
+ "PC1 coverage, severe cluster (original + new): percentile range and largest gap": {
+  "value": "0.01-0.91, largest gap 0.24",
+  "note": ""
+ },
+ "new events RMSE (all): Edge-based, offline rates": {
+  "value": 0.014,
+  "note": ""
+ },
+ "new events RMSE (all): Edge-based, logistic model (1)": {
+  "value": 0.0286,
+  "note": ""
+ },
+ "new events RMSE (all): ODE, rates from original events": {
+  "value": 0.028,
+  "note": ""
+ },
+ "new events RMSE (all): Original-events mean (same severity)": {
+  "value": 0.0313,
+  "note": ""
+ },
+ "new events RMSE (all): Edge-based, in-network rates (in-sample)": {
+  "value": 0.0062,
+  "note": ""
+ },
+ "Spearman(offline rate, observed T50), 20 events": {
+  "value": -0.94,
+  "note": ""
+ },
+ "r(predicted T50 from offline rates, observed T50), 20 events": {
+  "value": 0.942,
+  "note": ""
+ },
+ "neutral wording: mean T50 difference (neutral - paper), steps": {
+  "value": 0.511,
+  "note": "Wilcoxon p = 0.0371"
+ },
+ "neutral wording: mean RMSE between wordings vs between paper-prompt runs (same setup / same event)": {
+  "value": "0.0733 vs nan / 0.0413",
+  "note": ""
+ },
+ "neutral wording: odds ratio of sharing (in-network, model (1) + indicator)": {
+  "value": 0.296,
+  "note": "p = 3.79e-71"
+ },
+ "neutral wording: group-1 / group-2 in-network rates (paper -> neutral)": {
+  "value": "0.065/0.823 -> 0.038/0.513",
+  "note": ""
+ },
+ "self-report vs sampled offline rate: r over event x profile cells": {
+  "value": 0.656,
+  "note": "mean bias -0.297"
+ },
+ "self-report vs sampled offline rate: r over the 32 profile means": {
+  "value": 0.786,
+  "note": ""
+ },
+ "self-report: share of profiles put in the same trait group as by behaviour": {
+  "value": 0.812,
+  "note": "two-way split of profile means (Tukey gave 1 groups)"
+ },
+ "edge-based RMSE (all original events): self-report vs sampled offline vs in-network": {
+  "value": "0.1512 vs 0.0231 vs 0.0049",
+  "note": ""
+ },
+ "new networks vs paper setups: mean RMSE between event mean curves": {
+  "value": 0.0226,
+  "note": ""
+ },
+ "new networks vs paper setups: events with Mann-Whitney p < 0.05 on T50": {
+  "value": "1 of 10",
+  "note": ""
+ },
+ "ODE rates, largest pool (all events)": {
+  "value": "tau_1 = 0.0576 [0.0413, 0.0895], tau_2 = 0.3300 [0.3152, 0.3410], lambda = 1.437 [1.362, 1.501]",
+  "note": "all 0125 paper-protocol runs"
+ },
+ "P(yes) vs sampled rate, 40 events: r over cells": {
+  "value": 0.918,
+  "note": ""
+ },
+ "P(yes), 40 events: share of profiles in the same trait group": {
+  "value": 0.875,
+  "note": ""
+ },
+ "P(yes), 40 events: peaceful vs severe event means": {
+  "value": "0.843 vs 0.676",
+  "note": "Welch p = 5.36e-05"
+ }
+}

@@ -1,0 +1,23 @@
+name: learning-llm-dynamics
+channels:
+  - pytorch
+  - conda-forge
+  - defaults
+
+dependencies:
+  - python=3.11
+  - numpy
+  - pandas
+  - scipy
+  - matplotlib
+  - scikit-learn
+  - statsmodels
+  - networkx
+  - tqdm
+  - jupyter
+  - pytorch          # only to pick a device in the original notebooks
+  - pip
+  - pip:
+      - openai>=1.0      # run notebooks of the revision; the original 1106 run notebooks were written for openai==0.28
+      - tiktoken
+      - laya             # only for the Laya additional analysis

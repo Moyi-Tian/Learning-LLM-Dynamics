@@ -1,0 +1,24 @@
+quantity,value,note
+"PC1 coverage, peaceful cluster (original + new): percentile range and largest gap","0.11-0.97, largest gap 0.20",
+"PC1 coverage, severe cluster (original + new): percentile range and largest gap","0.01-0.91, largest gap 0.24",
+"new events RMSE (all): Edge-based, offline rates",0.014,
+"new events RMSE (all): Edge-based, logistic model (1)",0.0286,
+"new events RMSE (all): ODE, rates from original events",0.028,
+new events RMSE (all): Original-events mean (same severity),0.0313,
+"new events RMSE (all): Edge-based, in-network rates (in-sample)",0.0062,
+"Spearman(offline rate, observed T50), 20 events",-0.94,
+"r(predicted T50 from offline rates, observed T50), 20 events",0.942,
+"neutral wording: mean T50 difference (neutral - paper), steps",0.511,Wilcoxon p = 0.0371
+neutral wording: mean RMSE between wordings vs between paper-prompt runs (same setup / same event),0.0733 vs nan / 0.0413,
+"neutral wording: odds ratio of sharing (in-network, model (1) + indicator)",0.296,p = 3.79e-71
+neutral wording: group-1 / group-2 in-network rates (paper -> neutral),0.065/0.823 -> 0.038/0.513,
+self-report vs sampled offline rate: r over event x profile cells,0.656,mean bias -0.297
+self-report vs sampled offline rate: r over the 32 profile means,0.786,
+self-report: share of profiles put in the same trait group as by behaviour,0.812,two-way split of profile means (Tukey gave 1 groups)
+edge-based RMSE (all original events): self-report vs sampled offline vs in-network,0.1512 vs 0.0231 vs 0.0049,
+new networks vs paper setups: mean RMSE between event mean curves,0.0226,
+new networks vs paper setups: events with Mann-Whitney p < 0.05 on T50,1 of 10,
+"ODE rates, largest pool (all events)","tau_1 = 0.0576 [0.0413, 0.0895], tau_2 = 0.3300 [0.3152, 0.3410], lambda = 1.437 [1.362, 1.501]",all 0125 paper-protocol runs
+"P(yes) vs sampled rate, 40 events: r over cells",0.918,
+"P(yes), 40 events: share of profiles in the same trait group",0.875,
+"P(yes), 40 events: peaceful vs severe event means",0.843 vs 0.676,Welch p = 5.36e-05

@@ -1,0 +1,13 @@
+event,severity,profile,mode,decision,text,out_tokens,reasoning_tokens
+1320,0,11111,"stated reason (effort none, T=1.286316)",Yes,"I’m curious about different perspectives and would want to raise awareness of the demonstration, while carefully acknowledging its local conflict context and potentially sensitive political claims.",34,0
+1320,0,11111,effort medium (no temperature),No,(no summary returned),139,132
+1320,0,00000,"stated reason (effort none, T=0.805005)",No,I’m skeptical of organized political messaging and not inclined to engage socially or endorse claims that may be one-sided.,27,0
+1320,0,00000,effort medium (no temperature),No,(no summary returned),5,0
+1320,0,10101,"stated reason (effort none, T=1.235058)",Yes,"My openness and agreeableness would make me interested in sharing information about a community demonstration and its perspectives, while my extraversion supports discussing it with followers.",37,0
+1320,0,10101,effort medium (no temperature),Yes,(no summary returned),102,95
+936,1,11111,"stated reason (effort none, T=0.726578)",No,"My high agreeableness and neuroticism make me cautious about amplifying distressing, potentially incomplete claims about a person’s death without verifying the details.",36,0
+936,1,11111,effort medium (no temperature),No,(no summary returned),5,0
+936,1,00000,"stated reason (effort none, T=0.81242)",No,I’m not interested in sharing this news and don’t feel responsible for amplifying it.,23,0
+936,1,00000,effort medium (no temperature),No,(no summary returned),5,0
+936,1,10101,"stated reason (effort none, T=0.95219)",No,"I would hesitate to share an unverified report about a death and drug allegations, even though I’m sociable and compassionate.",30,0
+936,1,10101,effort medium (no temperature),Yes,(no summary returned),5,0

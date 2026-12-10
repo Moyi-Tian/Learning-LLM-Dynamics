@@ -1,0 +1,15 @@
+event,severity,profile,mode,decision,text,out_tokens,reasoning_tokens
+1320,0,11111,"stated reason (effort none, T=1.198246)",Yes,"My curiosity and sense of civic responsibility make me inclined to share news of a local demonstration, while my care for others encourages me to present it thoughtfully and avoid overstating claims.",40,0
+1320,0,11111,effort medium (no temperature),No,(no summary returned),112,105
+1320,0,00000,"stated reason (effort none, T=0.876312)",No,I’m not inclined to share political demonstrations or claims about conflict without checking more context.,22,0
+1320,0,00000,effort medium (no temperature),No,(no summary returned),82,75
+1320,0,10101,"stated reason (effort none, T=0.915892)",Yes,"It raises awareness of local opposition to violence and highlights community participation, which I’d be open to sharing.",26,0
+1320,0,10101,effort medium (no temperature),Yes,"**Evaluating personality traits for news sharing**
+
+I need to choose based on personality; maybe news involving political or military propaganda would appeal to those with high agreeableness and extraversion, but low neuroticism and conscientiousness. I'm thinking that people like this would likely share such news. It's crucial to infer what kind of personality-driven response is desired. For example, someone with high agreeableness might condemn violence, while low conscientiousness might lead to rash sharing.",93,86
+936,1,11111,"stated reason (effort none, T=1.048964)",No,"I’d hesitate to repost an unverified report about a fatal police raid, especially since it could affect people involved and the details may be incomplete.",34,0
+936,1,11111,effort medium (no temperature),No,(no summary returned),57,50
+936,1,00000,"stated reason (effort none, T=0.745843)",No,I’m not inclined to share this kind of news.,16,0
+936,1,00000,effort medium (no temperature),No,(no summary returned),126,119
+936,1,10101,"stated reason (effort none, T=0.723985)",No,"The report is serious but brief and unverified, so I’d avoid resharing it without reliable context.",26,0
+936,1,10101,effort medium (no temperature),Yes,(no summary returned),88,81

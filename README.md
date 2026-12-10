@@ -1,239 +1,122 @@
 # Learning-LLM-Dynamics
-Code repository for the paper "Learning dynamics from online-offline systems of LLM agents"
+
+Code and data for the paper **"Modeling the spread of information among LLM agents across model generations"** (an earlier version is available on [arXiv:2602.23437](https://arxiv.org/abs/2602.23437)).
+
+We simulate how news about real-world events spreads on networks of LLM agents with Big Five personality profiles, for six OpenAI LLMs from four model generations (gpt-3.5-turbo-1106, gpt-3.5-turbo-0125, gpt-4o-mini, gpt-5.6-luna, gpt-5.6-terra and gpt-6-luna), and describe the spread with a logistic agent-based model and a multi-group mean-field model.
 
 
 
-## Data Source
+## Versions
+
+- **Original submission:** the code and data of the first version (gpt-3.5-turbo-1106 only) are kept unchanged under the Git tag [`v1-original-submission`](../../tree/v1-original-submission).
+- **Revision (this version):** adds five LLMs, new experiments and new analyses. The original gpt-3.5-turbo-1106 runs are still used, and the tables below mark each notebook and dataset as *original* or *revision*.
+
+
+
+## Data source
 
 Event data were obtained from ACLED (Armed Conflict Location & Event Data). We used ACLED data on events in the Philippines from February 24, 2021, to February 27, 2024.
 
-ACLED data are available for academic use upon registration at https://acleddata.com. Due to ACLED’s data use agreement, raw event data are not redistributed in this repository. Users must obtain the data directly from ACLED and then follow the instructions in this repository to reproduce the analysis.
+ACLED data are available for academic use upon registration at https://acleddata.com. Due to ACLED's data use agreement, the event data are **not redistributed** in this repository, and the saved runs contain no event descriptions (only event numbers). `data/events/Events_Used.csv` lists the ACLED event IDs of the 50 events we used, so that the same events can be retrieved from ACLED. Notebooks that need the event text read it from `data/ACLED/` (see `data/ACLED/README.md`).
 
 
 
-## Overview
+## Environment setup
 
-This repository contains all code necessary to:
-
-- Process ACLED event data, generate event embeddings and cluster events
-- Simulate LLM-based spreading dynamics on networks
-- Perform model inference for logistic models and ODE model
-- Reproduce all figures and tables in the paper
-
-
-
-## Environment Setup
-
-Experiments were developed and tested using Google Colab with GPU acceleration to ensure reasonable runtime. If a GPU is not available, the code automatically falls back to CPU execution.
-
-
-
-To reproduce the computational environment, install conda and run:
+The notebooks were developed in Google Colab and also run locally. To reproduce the environment, install conda and run:
 
 ```
 conda env create -f environment.yml
 conda activate learning-llm-dynamics
 ```
 
+The run notebooks of the revision use the current OpenAI Python library (`openai>=1.0`); the original gpt-3.5-turbo-1106 run notebooks and `Process_Get_ACLED_Embeddings` were written for `openai==0.28`.
+
+Notebooks are run from their own folder (paths are relative to the repository root, two folders up). In Colab, clone the repository and open the notebook from the clone (or set `REPO_ROOT` in the first code cell).
+
+Notebooks that call the OpenAI API read the key from the Colab secret or environment variable `OPENAI_API_KEY`, or ask for it with a hidden prompt; the key is never written into a notebook. gpt-3.5-turbo-1106 and gpt-3.5-turbo-0125 have been retired by OpenAI, so their runs cannot be repeated, but every analysis runs from the saved data in `data/runs/`.
 
 
-## Repository Structure and Execution Order
 
-### 1. Data Preparation
-
-Run the notebooks in `./Code_Prepare_Data/` sequentially.
-
-------
-
-#### 1.1 Process Raw ACLED Data
-
-`Code_Prepare_Data/Process_ACLED_All_Events_with_Types.ipynb`
- Prepare cleaned CSV files from raw ACLED data.
-
-------
-
-#### 1.2 Generate Event Embeddings
-
-`Code_Prepare_Data/Process_Get_ACLED_Embeddings.ipynb`
- Obtain event description embeddings.
-
-------
-
-#### 1.3 Examine Clustering
-
-`Code_Prepare_Data/Examine_ACLED_Events_Clusters.ipynb`
- Evaluate clustering methods applied to event embeddings.
-
-------
-
-#### 1.4 Select Representative Events
+## Repository structure
 
 ```
-Code_Prepare_Data/Get_ACLED_Events_1PC2Clusters.ipynb
+data/
+  ACLED/          ACLED event data (not distributed; place your own download here)
+  events/         the 50 events used: ACLED event ID, date, severity class, role
+  runs/           raw LLM outputs, one folder per LLM (isolated decisions, ablations, network runs)
+  processed/      key result tables (the numbers behind every figure and table) and derived data
+notebooks/
+  1_Prepare_Events/      clean the ACLED data, embed and cluster the events, select events
+  2_Run_LLM_Agents/      LLM runs: isolated decisions, ablations and network simulations, per LLM
+  3_Analyze_Results/     all figures and tables of the paper
+  Additional_Analyses/   analyses not in the paper, and the superseded analyses of the original submission
+figures/
+  Paper/                 every code-generated figure of the paper (main text and Supplementary Material)
+  Additional/            figures not used in the paper
+  Original_Submission/   figures of the original submission that the revision replaced
 ```
 
-- Cluster events into two groups based on first principal component
-- Interpret the clusters
-- Select representative events for simulations
-- Generate distribution plot used in **Figure 2**
-
-------
-
-### 2. Decision Reasoning Examples
-
-```
-Examples_Decision_Reasoning.ipynb
-```
-
-Provides examples of LLM reasoning for selected events and personality traits (as selected in `Code_Prepare_Data/Get_ACLED_Events_1PC2Clusters.ipynb`).
- Corresponds to **Figure 4** in the paper.
-
-------
-
-### 3. Network Spreading Simulations
-
-Run notebooks in `./Code_Spread_on_Net/`.
-
-------
-
-#### 3.1 Generate Decision Data
-
-```
-Code_Spread_on_Net/GenerateData_RepeatSingleEvent_AllTraits_DecisionOnly.ipynb
-```
-
-- Corresponds to process illustrated in **Figure 5**
-- Generate decision-making data for 50 selected events (as selected in `Code_Prepare_Data/Get_ACLED_Events_1PC2Clusters.ipynb`)
-- Run across all personality profiles for each event
-
-------
-
-#### 3.2 Group Personality Profiles
-
-```
-Code_Spread_on_Net/GroupProfiles_by_DecisionBehaviors.ipynb
-```
-
-Perform Tukey HSD test to group personality profiles based on decision behavior, using data generated by `Code_Spread_on_Net/GenerateData_RepeatSingleEvent_AllTraits_DecisionOnly.ipynb`
-
-------
-
-#### 3.3 Simulate Network Dynamics
-
-```
-Code_Spread_on_Net/GenerateData_kReg_RandomBig5.ipynb
-```
-
-- Simulate spreading dynamics on k-regular networks using 10 selected events (as selected in `Code_Prepare_Data/Get_ACLED_Events_1PC2Clusters.ipynb`)
-- Save simulation data
-
-------
-
-#### 3.4 Aggregate Dynamics by Personality Group
-
-```
-Code_Spread_on_Net/ProcessData_byBig5PortraitGroups.ipynb
-```
-
-- Aggregate network dynamics based on personality groups (determined in `Code_Spread_on_Net/GroupProfiles_by_DecisionBehaviors.ipynb`) 
-- Prepare and save data (for later use in ODE inference)
-
-------
-
-### 4. Logistic Model Inference
-
-#### 4.1 32+1 Parameter Model
-
-```
-Code_Spread_on_Net/RunInference_LogisticModel_32Traits+1Weights.ipynb
-```
-
-- Infer 32+1 parameter logistic model (using data generated by running `Code_Spread_on_Net/GenerateData_kReg_RandomBig5.ipynb`)
-- Analyze residual error
-- Generate **Figures 7–9**
-
-------
-
-#### 4.2 5+2 Parameter Model
-
-```
-Code_Spread_on_Net/RunInference_LogisticModel_5TraitDims+2Weights.ipynb
-```
-
-- Infer 5+2 parameter logistic model (using data generated by running `Code_Spread_on_Net/GenerateData_kReg_RandomBig5.ipynb`)
-- Generate results for **Table 1**
-
-------
-
-#### 4.3 2+1 Parameter Model
-
-```
-Code_Spread_on_Net/RunInference_LogisticModel_2TraitGroups+1Weights.ipynb
-```
-
-- Infer 2+1 parameter logistic model (using data generated by running `Code_Spread_on_Net/GenerateData_kReg_RandomBig5.ipynb`)
-- Analyze residual error
-- Generate **Figures 13–16**
-
-------
-
-### 5. ODE Model Inference
-
-```
-Code_Spread_on_Net/RunInference_ODE.ipynb
-```
-
-- Use aggregated personality-group data (cleaned in `Code_Spread_on_Net/ProcessData_byBig5PortraitGroups.ipynb`)
-- Infer ODE model
-- Analyze residual error
-- Generate **Figures 10–12**
-
-------
-
-```
-Code_Spread_on_Net/ODE_model_InitialGrowth.ipynb
-```
-
-- Demonstrate initial growth behavior of ODE system
-- Generates **Figure 6**
-
-
-
-## Minimal Run-Everything Pipeline Summary
-
-ACLED Raw Data
-
-​		↓
-
-Process_ACLED_All_Events_with_Types
-
-​		↓
-
-Process_Get_ACLED_Embeddings
-
-​		↓
-
-Get_ACLED_Events_1PC2Clusters
-
-​		 ↓
-
-GenerateData_RepeatSingleEvent_AllTraits_DecisionOnly
-
-​		↓
-
-GroupProfiles_by_DecisionBehaviors
-
-​		↓
-
-GenerateData_kReg_RandomBig5
-
-​		 ↓
-
-ProcessData_byBig5PortraitGroups
-
-​		↓
-
-Logistic Model Inference (32+1, 5+2, 2+1) / ODE Inference
-
-​	
-
+Each folder has a short README. A quick start: `notebooks/3_Analyze_Results/Generate_Paper_Figures.ipynb` reproduces all revision figures and tables from `data/runs/` in a few minutes, without any API calls or ACLED data.
+
+
+
+## Workflow
+
+| Step | Notebooks | Version |
+|---|---|---|
+| 1. Prepare events | `1_Prepare_Events/Process_ACLED_All_Events_with_Types` → `Process_Get_ACLED_Embeddings` → `Examine_ACLED_Events_PCA&Clusters` → `Get_ACLED_Events_1PC2Clusters` | original |
+| 2. Run the LLM agents | `2_Run_LLM_Agents/Run_gpt35turbo1106_*` | original |
+|  | `2_Run_LLM_Agents/Run_gpt35turbo0125_*`, `Run_gpt4omini_*`, `Run_gpt56luna_*`, `Run_gpt56terra_*`, `Run_gpt6luna_*` | revision |
+| 3. Analyze | `3_Analyze_Results/Generate_Paper_Figures` (all revision figures and tables) | revision |
+|  | `3_Analyze_Results/Examine_ODE_InitialGrowth` (Figure 7) | original |
+
+
+
+## Figures and tables of the paper
+
+Sections (§) refer to `notebooks/3_Analyze_Results/Generate_Paper_Figures.ipynb`; generated files are in `figures/Paper/` (figures) and `data/processed/tables/` (numbers).
+
+| Paper | Content | Notebook | File |
+|---|---|---|---|
+| Figure 1 | Overview of the network simulation | schematic (not generated by code) | |
+| Figure 2 | Events along the first principal component | `1_Prepare_Events/Get_ACLED_Events_1PC2Clusters` | `event_distribution_PC1.pdf` |
+| Figure 3 | Prompts | schematic | |
+| Figure 4 | Example decisions and reasons | `2_Run_LLM_Agents/Run_gpt35turbo1106_DecisionExamples` | printed in the notebook |
+| Figure 5 | Mean engagement of six LLMs | §3 | `MeanEngagement_AllEvents_AllModels.pdf` |
+| Figure 6 | Isolated sharing decisions | schematic | |
+| Figure 7 | Initial growth of the ODE model | `3_Analyze_Results/Examine_ODE_InitialGrowth` | `E_initial_growth_overlay.pdf` |
+| Figure 8 | Effects of traits and severity | §4 | `TraitEffects_IsolatedRates_AllModels.pdf` |
+| Figure 9 | Choosing the number of trait groups | §6 | `TraitGroups_EventCV_vs_k_AllModels.pdf` |
+| Figure 10 | Trait groups of each LLM | §12 | `TraitGroups_GroupMap_AllModels.pdf` |
+| Figure 11 | Model comparison on held-out events | §11 | `FairComparison_Curves3_eventCV.pdf` |
+| Table 1 | Normalized RMSE on held-out events | §11 | `FairComparison_Logistic_vs_TraitGroups.csv` |
+| Figure S1 | All network runs | §3 | `SimulationTrajectories_AllModels.pdf` |
+| Figure S2 | Final engagement of every run | §3 | `FinalEngagement_AllModels.pdf` |
+| Figure S3 | Mean engagement, peaceful and severe events | §3 | `MeanEngagement_PeacefulEvents_AllModels.pdf`, `MeanEngagement_SevereEvents_AllModels.pdf` |
+| Figure S4 | Event-level bootstrap intervals | §3 | `MeanEngagement_EventBootstrap_AllModels.pdf` |
+| Figure S5 | Isolated sharing rates | §5 | `IsolatedSharingRates_Violins_AllModels.pdf` |
+| Figure S6 | Model size and model generation | §10 | `SizeVsGeneration_ProfileRates.pdf` |
+| Figure S7 | Temperature and prompt ablations | §7 | `Ablation_VarianceDecomposition_AllModels.pdf` |
+| Figure S8 | Simulated logistic model vs network runs | §4 | `LogisticModel_Simulated_vs_Data_AllModels.pdf` |
+| Figure S9 | Profile probabilities of the logistic model | §4 | `LogisticModel_ProfileProbabilities_AllModels.pdf` |
+| Figure S10 | Profile-specific severity effects | §9 | `Logistic_SeverityEffectPerProfile_AllModels.pdf` |
+| Figure S11 | Edge-based model vs network runs | §5 | `EdgeModel_vs_Data_AllModels.pdf` |
+| Figure S12 | One-group and multi-group mean-field models | §6 | `MeanField_SI_vs_TraitGroupODE_AllModels.pdf` |
+| Figure S13 | Trait groups of the 32 profiles | §6 | `TraitGroups_Profiles_AllModels.pdf` |
+| Figure S14 | Profiles on two principal components | §12 | `TraitProfiles_PCA_Map_AllModels.pdf` |
+| Figure S15 | Directed networks, other degrees, larger network | §8 | `Structure_Directed_Degree_Size_0125.pdf` |
+| Table S1 | Trait-effect regression | §4 | `TraitEffects_IsolatedRates.csv` |
+| Tables S2, S4 | RMSE of the logistic and edge-based models | §4 | `RMSE_LogisticVsEdgeModel.csv` |
+| Table S3 | One vs profile-specific severity effects | §9 | `Logistic_SeverityInteraction.csv` |
+| Table S5 | Fitted rates of the trait groups | §6 | `MeanField_GroupRates.csv` |
+| Table S6 | Number of groups needed by the dynamics | §6 | `MeanField_PostHocSweep.csv` |
+| Table S7 | Model comparison in three designs | §11 | `FairComparison_Logistic_vs_TraitGroups.csv` |
+
+`figures/MANIFEST.csv` gives a one-line description of every figure made by `Generate_Paper_Figures`.
+
+
+
+## Additional analyses
+
+`notebooks/Additional_Analyses/` holds analyses that are not part of the paper: the reasons the LLMs give for their decisions, probes of gpt-3.5-turbo-0125 (new events, self-reported likelihoods, log-probabilities), and a comparison with the Laya decision model. Its subfolder `Original_Submission/` keeps the analyses of the original submission that the revision replaced (Tukey grouping, the earlier logistic and ODE inference).

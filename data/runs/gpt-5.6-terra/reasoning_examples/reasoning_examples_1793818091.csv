@@ -1,0 +1,13 @@
+event,severity,profile,mode,decision,text,out_tokens,reasoning_tokens
+1320,0,11111,"stated reason (effort none, T=1.198246)",No,"I’d be cautious about sharing a military-organized demonstration without independent context, since it could amplify one-sided claims and potentially affect vulnerable people in the area.",36,0
+1320,0,11111,effort medium (no temperature),Yes,(no summary returned),51,44
+1320,0,00000,"stated reason (effort none, T=0.876312)",No,I don’t care to amplify a government-organized demonstration or its political messaging.,21,0
+1320,0,00000,effort medium (no temperature),No,(no summary returned),24,17
+1320,0,10101,"stated reason (effort none, T=0.915892)",Yes,"It highlights a local community coming together to condemn violence and support peace, which may be important for followers interested in civic affairs and human rights.",33,0
+1320,0,10101,effort medium (no temperature),No,(no summary returned),5,0
+936,1,11111,"stated reason (effort none, T=1.048964)",No,"The report is disturbing and relies on a brief police account; I would want more verified context before amplifying it, especially given the death involved.",34,0
+936,1,11111,effort medium (no temperature),Yes,(no summary returned),5,0
+936,1,00000,"stated reason (effort none, T=0.745843)",No,It is a routine crime report and does not seem worth sharing.,18,0
+936,1,00000,effort medium (no temperature),No,(no summary returned),5,0
+936,1,10101,"stated reason (effort none, T=0.723985)",No,"The report is serious but lacks enough context and independent verification, so I would avoid amplifying it without clearer details.",28,0
+936,1,10101,effort medium (no temperature),Yes,(no summary returned),5,0

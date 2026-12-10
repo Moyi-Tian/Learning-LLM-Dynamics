@@ -1,0 +1,12 @@
+{
+ "offline_events_complete": 50,
+ "share_exact_yes_no": 0.9998125,
+ "reasoning_tokens_total": 0.0,
+ "served_models": {
+  "gpt-6-luna": 32000
+ },
+ "network_runs_newNet": 50,
+ "mean_root_tries": 6.76,
+ "spent_usd": 4.0735,
+ "exported": "2026-10-30T00:44:29.241064"
+}

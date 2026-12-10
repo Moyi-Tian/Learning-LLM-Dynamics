@@ -1,0 +1,2 @@
+r_cells,r_profile_means,mean_abs_diff,grouping_agreement,grouping_note,p_yes_group1,p_yes_group2,p_yes_peaceful,p_yes_severe,severity_welch_p,n_events
+0.9181240841094132,0.99670563488008,0.07361002036836384,0.875,two-way split of profile means (Tukey gave 1 groups),0.2159283124782795,0.8596587127405553,0.8425499116464946,0.6756017637526547,5.361351068344512e-05,20 peaceful + 20 severe
