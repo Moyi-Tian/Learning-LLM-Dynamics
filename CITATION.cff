@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite it as below."
+type: software
+title: "Code and data for: Modeling the spread of information among LLM agents across model generations"
+abstract: >-
+  Code and data for simulating how news about real-world events spreads on
+  networks of LLM agents with Big Five personality profiles, for six OpenAI LLMs
+  from four model generations, and for describing the spread with a logistic
+  agent-based model and a multi-group mean-field model.
+authors:
+  - family-names: Tian
+    given-names: Moyi
+    affiliation: "Department of Applied Mathematics, University of Colorado Boulder"
+  - family-names: Mohler
+    given-names: George
+    affiliation: "Department of Computer Science, Boston College"
+  - family-names: Brantingham
+    given-names: P. Jeffrey
+    affiliation: "Department of Anthropology, University of California, Los Angeles"
+  - family-names: Rodríguez
+    given-names: Nancy
+    affiliation: "Department of Applied Mathematics, University of Colorado Boulder"
+repository-code: "https://github.com/Moyi-Tian/Learning-LLM-Dynamics"
+license: MIT
+keywords:
+  - information spreading
+  - network dynamics
+  - large language models
+  - agent-based modeling
+  - mean-field model
+identifiers:
+  - type: doi
+    value: 10.48550/arXiv.2602.23437
+    description: "Preprint of the paper (arXiv:2602.23437)"

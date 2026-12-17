@@ -9,8 +9,8 @@ Run each notebook from its own folder. Notebooks marked *API* call the OpenAI AP
 |---|---|
 | `Process_ACLED_All_Events_with_Types` | Clean the raw ACLED data (*ACLED*) |
 | `Process_Get_ACLED_Embeddings` | Embed the event descriptions (*ACLED*, *API*) |
-| `Examine_ACLED_Events_PCA&Clusters` | Compare ways of clustering the embeddings |
-| `Get_ACLED_Events_1PC2Clusters` | Cluster the events into peaceful and severe, select the 50 events (Figure 2) |
+| `Examine_ACLED_Events_PCA&Clusters` | Compare ways of clustering the embeddings (*ACLED*) |
+| `Get_ACLED_Events_1PC2Clusters` | Cluster the events into peaceful and severe, select the 50 events (Figure 2; *ACLED*) |
 
 
 ## 2_Run_LLM_Agents
@@ -43,6 +43,6 @@ All notebooks in this folder are *API* and *ACLED*. gpt-3.5-turbo-1106 and gpt-3
 | Notebook | What it does |
 |---|---|
 | `Examine_Decision_Reasons_AllLLMs` | The reasons the LLMs give for sharing or not, for example events and profiles (*ACLED* for the event text) |
-| `Examine_gpt35turbo0125_Probes` | New events, neutral wording on networks, self-reported likelihoods and log-probabilities of gpt-3.5-turbo-0125 |
+| `Examine_gpt35turbo0125_Probes` | New events, neutral wording on networks, self-reported likelihoods and log-probabilities of gpt-3.5-turbo-0125 (*ACLED* only for the event-landscape figures, which are skipped without it) |
 | `Examine_Laya_DecisionModel` | The same sharing question asked to the Laya decision model (*ACLED*) |
 | `Original_Submission/` | Analyses of the original submission replaced in the revision: Tukey grouping of the profiles (`GroupProfiles_by_DecisionBehaviors`), dynamics by trait group (`ProcessData_byBig5PortraitGroups`), the logistic models (`RunInference_LogisticModel_*`) and the two-group ODE (`RunInference_ODE`) |
