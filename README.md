@@ -2,6 +2,21 @@
 
 Code and data for the paper **"Modeling the spread of information among LLM agents across model generations"** (preprint: [arXiv:2602.23437](https://arxiv.org/abs/2602.23437)).
 
+If you use the code or data in this repository, please cite our paper:
+
+```bibtex
+@misc{tian2026learning,
+  title         = {Learning dynamics from online-offline systems of {LLM} agents},
+  author        = {Tian, Moyi and Mohler, George and Brantingham, P. Jeffrey and Rodr{\'i}guez, Nancy},
+  year          = {2026},
+  eprint        = {2602.23437},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.SI},
+  doi           = {10.48550/arXiv.2602.23437},
+  url           = {https://arxiv.org/abs/2602.23437}
+}
+```
+
 We simulate how news about real-world events spreads on networks of LLM agents with Big Five personality profiles, for six OpenAI LLMs from four model generations (gpt-3.5-turbo-1106, gpt-3.5-turbo-0125, gpt-4o-mini, gpt-5.6-luna, gpt-5.6-terra and gpt-6-luna), and describe the spread with a logistic agent-based model and a multi-group mean-field model.
 
 ## Versions
